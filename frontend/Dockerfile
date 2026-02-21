@@ -1,24 +1,20 @@
-# Frontend Dockerfile
-# Builds React app and serves via Nginx (production-grade static server)
-
+# ── Stage 1: Build ────────────────────────────────────────────
 FROM node:20-alpine AS builder
-
 WORKDIR /app
-
 COPY package*.json ./
 RUN npm install --silent
-
 COPY . .
 RUN npm run build
 
-# ── Runtime: Nginx ─────────────────────────────────────────────
-FROM nginx:alpine AS runtime
-
-# Copy built assets
+# ── Stage 2: Serve with Nginx ──────────────────────────────────
+FROM nginx:alpine
 COPY --from=builder /app/dist /usr/share/nginx/html
 
-# Nginx config for SPA (React Router needs this)
-COPY nginx.conf /etc/nginx/conf.d/default.conf
+# Use template so BACKEND_URL can be injected at runtime
+COPY nginx.conf.template /etc/nginx/templates/default.conf.template
+
+# Default backend URL (works for local Docker Compose)
+ENV BACKEND_URL=http://backend:8000
 
 EXPOSE 80
 CMD ["nginx", "-g", "daemon off;"]
