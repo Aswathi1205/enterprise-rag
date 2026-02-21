@@ -1,0 +1,66 @@
+# ============================================================
+# Enterprise RAG — .gitignore
+# ============================================================
+
+# ── Secrets (NEVER commit these) ────────────────────────────
+.env
+*.env
+!.env.example
+
+# ── Python ───────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+venv/
+env/
+.venv/
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+pip-log.txt
+pip-delete-this-directory.txt
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+*.log
+
+# ── Alembic ──────────────────────────────────────────────────
+# Keep migrations but ignore local DB state
+backend/alembic/versions/__pycache__/
+
+# ── Node / Frontend ───────────────────────────────────────────
+node_modules/
+frontend/dist/
+frontend/build/
+frontend/.vite/
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ── Uploads (user data — not for version control) ────────────
+backend/uploads/
+uploads/
+
+# ── Docker ───────────────────────────────────────────────────
+# Docker volumes are managed by Docker, not git
+docker-compose.override.yml
+
+# ── IDE / OS ─────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Wheel cache (pre-built packages) ─────────────────────────
+# Uncomment below if you don't want to commit wheels
+# backend/wheels/
