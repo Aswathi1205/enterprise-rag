@@ -235,4 +235,4 @@ curl -X POST http://localhost:8000/query/ \
 
 ---
 
-*Built for 12+ LPA product engineering roles. All design decisions are industry-grade and interview-ready.*
+
