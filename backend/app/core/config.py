@@ -56,7 +56,11 @@ class Settings(BaseSettings):
     # --------------------------------------------------------
     # CORS
     # --------------------------------------------------------
-    ALLOWED_ORIGINS: list[str] = ["http://localhost:5173", "http://localhost:3000"]
+    ALLOWED_ORIGINS: list[str] = [
+        "http://localhost:5173",
+        "http://localhost:3000",
+        "https://enterprise-rag-frontend.up.railway.app", # Placeholder for deployment
+    ]
 
     model_config = SettingsConfigDict(
         env_file=".env",

@@ -1,0 +1,13 @@
+# Railway configuration for Enterprise RAG
+# Note: For multi-service repos, you connect this repo to two separate 
+# Railway services and set the root directory/dockerfile accordingly.
+
+[build]
+builder = "docker"
+dockerfilePath = "backend/Dockerfile"
+
+[deploy]
+startCommand = "sh -c 'alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000'"
+healthcheckPath = "/health"
+restartPolicyType = "ON_FAILURE"
+restartPolicyMaxRetries = 5

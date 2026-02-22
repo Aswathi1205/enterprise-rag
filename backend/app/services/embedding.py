@@ -103,7 +103,16 @@ class EmbeddingService:
             input=texts,
             model=settings.OPENAI_EMBEDDING_MODEL,
         )
-        return [item.embedding for item in response.data]
+        embeddings = [item.embedding for item in response.data]
+        
+        # Validation
+        for idx, emb in enumerate(embeddings):
+            if len(emb) != settings.EMBEDDING_DIMENSIONS:
+                raise ValueError(
+                    f"OpenAI returned embedding of size {len(emb)}, "
+                    f"but expected {settings.EMBEDDING_DIMENSIONS}."
+                )
+        return embeddings
 
 
 # Module-level singleton
